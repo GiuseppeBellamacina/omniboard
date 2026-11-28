@@ -128,8 +128,8 @@ test('a reopened session gets its plan back, and Claude reads that once', async 
   expect((await $.tool.call({ tool: 'Read', file_path: 'y.ts' })).context).toBeUndefined()
 })
 
-test('the band closes with its button, and comes back with a new plan or /board band', async ($, on) => {
-  engine(on)
+test("the band's button ends the plan: it does not come back with a reopened chat", async ($, on) => {
+  const { files, clock } = engine(on)
   on('ui.render', ($, e) => {
     const { Text } = $.ui.resolve(e)
     return <Text>engine</Text>
@@ -149,20 +149,30 @@ test('the band closes with its button, and comes back with a new plan or /board 
   ;({ ui, found } = await show())
   expect(found).toBe(false)
   await ui.unmount()
-
-  // A command brings it back at once.
-  const board = async (args: string) => ((await $.command.run({ command: 'board', args, origin: { kind: 'composer' } } as never)) as { text?: string }).text
-  expect(await board('band')).toMatch(/band above the prompt is back/)
-  ;({ ui, found } = await show())
-  expect(found).toBe(true)
-  await ui.press({ key: 'hide' })
-  await ui.unmount()
+  // Claude reads that the user closed it, and the plan on disk is over: nothing open to bring back.
+  expect(String((await plan($, { action: 'get' })).result)).toMatch(/stopped the plan/)
+  await clock.advance(1000)
+  expect(Object.values(JSON.parse(files[PLANS] ?? '{}') as Record<string, { plan: { steps: { status: string }[] } }>).every(x => x.plan.steps.every(s => s.status !== 'pending'))).toBe(true)
 
   // A new plan shows it again.
   await plan($, { action: 'set', title: 'Due', steps: ['C', 'D', 'E'] })
   ;({ ui, found } = await show())
   await ui.unmount()
   expect(found).toBe(true)
+})
+
+test('Claude is sent back once when it stops with a plan still open', async ($, on) => {
+  engine(on)
+  on('classic.Stop', () => ({}))
+  await $.session.start({ cwd: '/', surface: 'vscode', isInteractive: true })
+  const stop = (extra: Record<string, unknown> = {}) => $.classic.Stop({ stop_hook_active: false, ...extra } as never) as Promise<{ block?: string }>
+  expect((await stop()).block).toBeUndefined()
+  await plan($, { action: 'set', title: 'Uno', steps: ['A', 'B'] })
+  expect((await stop()).block).toMatch(/Uno.*open steps/)
+  expect((await stop({ stop_hook_active: true })).block).toBeUndefined()
+  expect((await stop({ agent_id: 'a1' })).block).toBeUndefined()
+  await plan($, { action: 'stop' })
+  expect((await stop()).block).toBeUndefined()
 })
 
 const restore = async ($: Engine) =>

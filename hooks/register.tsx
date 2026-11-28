@@ -29,7 +29,7 @@ const TOOL_SPEC = {
 - when the work calls for it, change the plan instead of drifting from it: "insert" a new step (after a step id, or at the end with no "after"), "add" a micro-step after a step id, "edit" a step's text, "skip" or "remove" a step that has not started, "restore" a skipped one, "move" a pending step "before" another (or to the end). Finished steps are locked, and steps the user added or changed are theirs: ask them before changing those;
 - "stop" ends the whole plan where it is, every open step skipped: only when the user asks to stop or drop it;
 - the user can add, rename, skip or reorder steps while you work: a note tells you, and every result of this tool shows the current plan ("get" reads it). Follow the plan as the user left it, including the steps they added.
-Never mark a step done that you did not complete.`,
+Never mark a step done that you did not complete. When the work is finished, close the plan before you answer: every step done or skipped (or "stop"); an open plan stays on the user's screen.`,
   inputSchema: {
     type: 'object',
     properties: {
@@ -378,6 +378,15 @@ export const register: Register = on => {
     return context.length ? { ...ran, context: [...(ran.context ?? []), ...context] } : ran
   })
 
+  // Claude is about to stop with open steps: it is sent back once to close them (stop_hook_active: it was already sent back).
+  on('classic.Stop', async ($, e, next) => {
+    const out = await next(e)
+    if (e.agent_id !== undefined || e.stop_hook_active) return out
+    const plan = await read($, planA)
+    if (!plan || !isOpen(plan)) return out
+    return { ...out, block: `Your omniboard plan "${plan.title}" still has open steps. Mark the finished ones done, skip the ones you dropped, or call action "stop" if the plan is over (mcp__omniboard__plan), then answer.` }
+  })
+
   on('agent.spawn', async ($, e, next) => {
     const out = await next(e)
     if (out.agentId) {
@@ -530,7 +539,8 @@ export const register: Register = on => {
           </Text>
         </Box>
         <Button key="board" plain label="Omniboard" onPress={() => openBoard($)} />
-        <Button key="hide" plain label="×" onPress={() => update($, bandHiddenA, () => true)} />
+        {/* Closing the band ends the plan: a hidden open plan came back with the reopened chat. */}
+        <Button key="hide" plain label="×" onPress={() => applyUserEdit($, { op: 'stop' })} />
       </Box>
     )
     return below ? (

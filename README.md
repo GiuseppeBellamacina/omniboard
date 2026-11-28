@@ -33,7 +33,7 @@ One row, while a plan has open steps (one you approved, or steps Claude set for 
 ▣ 3/7 ■■■□□□□□  │  $4.21 · 12m04s · 1.2M tok                     Omniboard  ×
 ```
 
-The **×** closes the band. It stays closed for that plan: the next plan Claude sets shows it again, and `/board band` brings it back at once. The board in the browser is not affected.
+The **×** ends the plan: every open step is skipped, Claude is told, and the plan does not come back when you reopen the chat (the board in the browser shows it as ended). A new plan from Claude shows the band again. If Claude stops answering with steps still open, a Stop hook sends it back once to close the plan (where Claude Code runs plugins' Stop hooks: managed accounts may skip them, and then **×** is the way to close it).
 
 The steps, the subagents and the background tasks are in the board.
 
