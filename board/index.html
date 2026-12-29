@@ -224,26 +224,15 @@ button { cursor: pointer }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10; display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 10px; background: var(--ink); color: var(--ground); font-size: 13px; box-shadow: 0 12px 30px -12px var(--shadow); max-width: calc(100vw - 32px) }
 
 /* ---- stats ---- */
-.stats-grid { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 36px; margin-top: 28px }
-.rail ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px }
-.rail button { width: 100%; min-height: 36px; display: flex; align-items: center; gap: 9px; background: none; border: 0; padding: 7px 10px; border-radius: 8px; color: var(--muted); text-align: left }
-.rail button:hover { background: var(--sunk) }
-.rail button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line) }
-.rail .count { margin-left: auto; font-size: 12px }
+.stats-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 22px 0 16px }
 .sw { width: 8px; height: 8px; border-radius: 2px; flex: none; display: inline-block }
 .stack { display: flex; flex-direction: column; gap: 20px; min-width: 0 }
+.axis { fill: var(--muted); font: 11px var(--font-ui) }
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px }
 .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 0; display: flex; flex-direction: column; gap: 2px; overflow: hidden; min-width: 0 }
 .kpi .v { font-family: var(--serif); font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; margin-top: 4px }
 .kpi .d { font-size: 12px; color: var(--muted) }
 .kpi svg { display: block; margin-top: 10px; margin-inline: -16px; width: calc(100% + 32px) }
-.chart-box { position: relative; overflow-x: auto }
-.chart-box svg { display: block }
-.axis { fill: var(--muted); font: 11px var(--font-ui) }
-.grid { stroke: var(--line) }
-.tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; min-width: 170px; box-shadow: 0 10px 24px -12px var(--shadow) }
-.tip .r { display: flex; gap: 8px; align-items: center }
-.tip .r b { margin-left: auto; font-weight: 600 }
 .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-top: 10px; align-items: center }
 .activity { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: flex-start }
 #heat { flex: 1 1 360px; max-width: 480px }
@@ -271,14 +260,45 @@ th.r, td.r { text-align: right }
 @media (max-width: 760px) {
   .top-in { padding: 10px 16px }
   .wrap { padding: 28px 16px 56px }
-  .stats-grid { grid-template-columns: minmax(0, 1fr); gap: 20px }
-  .rail ul { flex-direction: row; flex-wrap: wrap }
-  .rail button { width: auto }
+  .flower { grid-template-columns: minmax(0, 1fr) }
   .ed-acts, .editor .hint { padding-left: 0 }
   .it .acts, .it.mini:hover .acts { display: none }
   .group, .refusal { margin-left: 0 }
   .group::before { display: none }
 }
+/* ---- stats, the soft style: round, no borders, waves and a ring ---- */
+#view-stats .card, #view-stats .kpi { border: 0; border-radius: 30px; box-shadow: 0 18px 40px -30px var(--shadow) }
+#view-stats .card { padding: 24px 28px 28px }
+#view-stats .kpi { padding: 20px 22px 0; overflow: hidden }
+#view-stats .kpi svg { margin-inline: -22px; width: calc(100% + 44px) }
+#view-stats .seg { border: 0; border-radius: 99px; background: var(--chip) }
+#view-stats .seg button { border-radius: 99px }
+#view-stats .search { border: 0; border-radius: 99px; background: var(--chip); padding-inline: 16px }
+.stats-head .search { width: 200px }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.pills button, .ring-legend button { display: flex; align-items: center; gap: 9px; min-height: 36px; border: 0; border-radius: 99px; padding: 6px 15px; transition: background-color 0.25s, color 0.25s }
+.pills button { background: var(--chip) }
+.pills button[aria-pressed="true"] { background: var(--ink); color: var(--ground) }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block }
+.flower { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: center }
+.flower svg { width: 100%; height: auto }
+.flower circle { fill: none; stroke-width: 34; stroke-linecap: round; transition: stroke-dasharray 0.6s, stroke-dashoffset 0.6s, opacity 0.3s }
+.flower text { fill: var(--ink); font: 34px var(--serif) }
+.ring-legend { display: flex; flex-direction: column; gap: 4px; min-width: 0 }
+.ring-legend button { background: none; text-align: left; width: 100% }
+.ring-legend button:enabled:hover { background: var(--chip) }
+.ring-legend button[aria-pressed="true"] { background: var(--chip); box-shadow: inset 0 0 0 1.5px var(--ink) }
+.ring-legend button:disabled { color: var(--muted); cursor: default }
+.ring-legend .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ring-legend b { margin-left: auto; white-space: nowrap; font-weight: 600 }
+.big { font: 400 46px/1.15 var(--serif); letter-spacing: -0.01em }
+.items { display: flex; flex-wrap: wrap; gap: 6px 20px; min-height: 46px; align-content: flex-start; margin: 4px 0 8px; font-size: 13px }
+.waves { display: block; width: 100%; height: 260px; touch-action: pan-y }
+.waves path { transition: d 0.55s cubic-bezier(0.3, 0.9, 0.3, 1) }
+.waves rect { fill: var(--ink); opacity: 0; transition: opacity 0.25s }
+.ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px }
+@media (max-width: 760px) { .flower { grid-template-columns: minmax(0, 1fr) } .big { font-size: 36px } }
+@media (prefers-reduced-motion: reduce) { .waves path, .flower circle { transition: none } }
 </style>
 </head>
 <body>
@@ -344,22 +364,28 @@ th.r, td.r { text-align: right }
 <div class="wrap" id="view-stats" hidden>
   <div class="eyebrow">Statistics</div>
   <h1 class="serif title" id="stats-title">Last 30 days</h1>
-  <div class="stats-grid">
-    <aside class="rail" aria-label="Projects">
-      <div class="eyebrow">Projects</div>
-      <ul id="projects"></ul>
-    </aside>
+  <div class="stats-head">
+    <input class="search" id="pq" type="search" placeholder="Search projects" aria-label="Search projects">
+    <div class="pills" id="pills" role="group" aria-label="Filter by project"></div>
+  </div>
     <main class="stack">
       <div class="kpis" id="kpis"></div>
       <div class="card">
         <div class="card-head spaced">
-          <div><h2 id="chart-title">Agent time</h2><span class="sub" id="chart-sub"></span></div>
+          <div><h2 id="chart-title">Agent time</h2><span class="sub">share by project</span></div>
           <div class="seg" id="metric" role="group" aria-label="Metric">
             <button data-m="min" aria-pressed="true">Agent time</button><button data-m="cost" aria-pressed="false">Cost</button><button data-m="tok" aria-pressed="false">Tokens</button>
           </div>
         </div>
-        <div class="chart-box" id="chart"></div>
-        <div class="legend" id="legend"></div>
+        <div class="flower">
+          <svg viewBox="0 0 320 320" role="img" aria-label="Share by project" id="ring"></svg>
+          <div class="ring-legend" id="legend"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div id="readout" aria-live="polite"></div>
+        <svg class="waves" id="waves" viewBox="0 0 1000 260" preserveAspectRatio="none" tabindex="0" role="img" aria-label="Per day, by project. Left and right arrows walk the days."></svg>
+        <div class="ends"><span id="from"></span><span>today</span></div>
       </div>
       <div class="card">
         <div class="card-head spaced"><div><h2>Activity</h2><span class="sub">agent time per day, last 12 weeks</span></div></div>
@@ -370,7 +396,6 @@ th.r, td.r { text-align: right }
         <div class="table-scroll"><table><thead><tr><th>Session</th><th class="r">Agent time</th><th class="r">Cost</th><th class="r">Tokens</th><th class="r">Turns</th><th>Model</th></tr></thead><tbody id="rows"></tbody></table></div>
       </div>
     </main>
-  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -412,9 +437,9 @@ th.r, td.r { text-align: right }
   var GRIP = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg>';
   var glyph = function (status, cls) { return '<span class="g ' + status + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + (status === 'done' ? icon('check', cls ? 7 : 9, 3.5) : '') + '</span>' };
 
-  var state = { view: store.get('view', 'live'), mode: store.get('mode', 'outline'), range: store.get('range', 30), metric: store.get('metric', 'min'), project: 'all', q: '',
+  var state = { view: store.get('view', 'live'), mode: store.get('mode', 'outline'), range: store.get('range', 30), metric: store.get('metric', 'min'), picked: [], pq: '', day: null, q: '',
     sel: null, adding: null, draft: null, focus: null, lastId: null, dismissed: null };
-  var live = null, sessions = [], projects = [], sent = [], lastSig = null;
+  var view = null, live = null, sessions = [], sent = [], lastSig = null;
 
   // ---- theme ------------------------------------------------------------------------------------
   var mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -445,7 +470,7 @@ th.r, td.r { text-align: right }
   }
   (function poll() { var go = document.visibilityState === 'visible' ? fetchLive() : Promise.resolve(); go.then(function () { setTimeout(poll, active() ? 1500 : 10000) }) })();
   function fetchStats() {
-    return fetch('api/stats', { cache: 'no-store' }).then(function (r) { return r.json() }).then(function (list) { sessions = list.map(toSession).filter(Boolean); rail(); renderStats() }).catch(function () {});
+    return fetch('api/stats', { cache: 'no-store' }).then(function (r) { return r.json() }).then(function (list) { sessions = list.map(toSession).filter(Boolean); renderStats() }).catch(function () {});
   }
   fetchStats(); setInterval(function () { if (document.visibilityState === 'visible' && state.view === 'stats') fetchStats() }, 60000);
   function postEdit(edit, said) {
@@ -785,22 +810,48 @@ th.r, td.r { text-align: right }
     return { day: Math.round((startOfDay(t) - TODAY) / DAY), date: new Date(t), project: r.project || 'other', title: r.title || '(untitled)', model: (r.model || '').replace(/^claude-/, ''),
       min: +r.agent_minutes || 0, cost: +r.cost_usd || 0, tok: +r.tokens || 0, turns: +r.turns || 0 };
   }
-  function rail() {
-    var counts = {}; sessions.forEach(function (s) { counts[s.project] = (counts[s.project] || 0) + 1 });
-    var last = {}; sessions.forEach(function (s) { last[s.project] = Math.max(last[s.project] || 0, s.date) });
-    projects = Object.keys(counts).sort(function (a, b) { return last[b] - last[a] });
-    var ul = $('projects'); ul.innerHTML = '';
-    ['all'].concat(projects).forEach(function (p, i) {
-      var b = el('button', { 'aria-pressed': String(state.project === p) },
-        '<span class="sw" style="background:' + (p === 'all' ? 'var(--ring-off)' : 'var(' + COLORS[(i - 1) % COLORS.length] + ')') + '"></span><span>' + (p === 'all' ? 'All projects' : esc(p)) + '</span><span class="count num">' + (p === 'all' ? sessions.length : counts[p]) + '</span>');
-      b.onclick = function () { state.project = p; rail(); renderStats() };
-      var li = el('li'); li.appendChild(b); ul.appendChild(li);
+  // The projects in the period by the chosen metric, the biggest first; the first five of those in scope get a colour.
+  function model() {
+    var n = span(), k = state.metric, by = {};
+    sessions.forEach(function (s) { if (inRange(s, n, 0)) (by[s.project] = by[s.project] || []).push(s) });
+    var rows = Object.keys(by).map(function (p) { var v = series(by[p], k, n); return { p: p, v: v, t: v.reduce(add, 0), c: '--ring-off' } }).sort(function (a, b) { return b.t - a.t });
+    var on = rows.filter(function (r) { return !state.picked.length || state.picked.indexOf(r.p) >= 0 });
+    on.slice(0, 5).forEach(function (r, i) { r.c = COLORS[i] });
+    var rest = on.slice(5), layers = on.slice(0, 5);
+    var days = function (list) { var out = []; for (var i = 0; i < n; i++) out.push(list.reduce(function (a, r) { return a + r.v[i] }, 0)); return out };
+    if (rest.length) layers.push({ p: rest.length + ' more', v: days(rest), t: rest.reduce(function (a, r) { return a + r.t }, 0), c: '--ring-off', rest: true });
+    var totals = days(on);
+    return { n: n, rows: rows, on: on, layers: layers, totals: totals, all: totals.reduce(add, 0) };
+  }
+  function toggle(p) {
+    var i = state.picked.indexOf(p);
+    if (p === null) state.picked = []; else if (i < 0) state.picked.push(p); else state.picked.splice(i, 1);
+    renderStats();
+  }
+  function dot(c) { return '<span class="dot" style="background:var(' + c + ')"></span>' }
+  // Buttons are drawn again on every change: the one that had the keyboard gets it back.
+  function fill(box, html) {
+    var had = box.contains(document.activeElement) && document.activeElement.getAttribute('data-p');
+    box.innerHTML = html;
+    box.querySelectorAll('button[data-p]').forEach(function (b) {
+      b.onclick = function () { toggle(b.getAttribute('data-p') || null) };
+      if (had !== false && b.getAttribute('data-p') === had) b.focus();
     });
   }
-  function colorOf(p) { return 'var(' + COLORS[projects.indexOf(p) % COLORS.length] + ')' }
-  function scoped() { return sessions.filter(function (s) { return state.project === 'all' || s.project === state.project }) }
+  function pill(p, label, on, c) { return '<button type="button" data-p="' + esc(p) + '" aria-pressed="' + on + '">' + (c ? dot(c) : '') + esc(label) + '</button>' }
+  function pills(m) {
+    var q = state.pq.toLowerCase(), color = {}; m.rows.forEach(function (r) { color[r.p] = r.c });
+    var found = m.rows.map(function (r) { return r.p }).filter(function (p) { return state.picked.indexOf(p) < 0 && p.toLowerCase().indexOf(q) >= 0 });
+    var room = Math.max(0, 7 - state.picked.length);
+    fill($('pills'), pill('', 'All', !state.picked.length) +
+      state.picked.map(function (p) { return pill(p, p, true, color[p] || '--ring-off') }).join('') +
+      found.slice(0, room).map(function (p) { return pill(p, p, false, color[p]) }).join('') +
+      (found.length > room ? '<span class="dim">+' + (found.length - room) + ', search to find them</span>' : q && !found.length ? '<span class="dim">no other project by that name</span>' : ''));
+  }
+  function scoped() { return sessions.filter(function (s) { return !state.picked.length || state.picked.indexOf(s.project) >= 0 }) }
   function span() { if (state.range) return state.range; var min = sessions.reduce(function (a, s) { return Math.min(a, s.day) }, 0); return Math.max(7, 1 - min) }
   function inRange(s, from, to) { return s.day > -from && s.day <= -to }
+  function add(a, b) { return a + b }
   function sum(list, k) { return list.reduce(function (a, s) { return a + s[k] }, 0) }
   function series(list, k, n) { var out = new Array(n).fill(0); list.forEach(function (s) { var i = n - 1 + s.day; if (i >= 0 && i < n) out[i] += k === 'one' ? 1 : s[k] }); return out }
   function smooth(pts) {
@@ -815,8 +866,9 @@ th.r, td.r { text-align: right }
   }
   function renderStats() {
     if (state.view !== 'stats') return;
-    $('stats-title').textContent = (state.project === 'all' ? 'All projects' : state.project) + ' · ' + (state.range ? 'last ' + state.range + ' days' : 'all time');
-    kpis(); chart(); table(); heat();
+    var picked = state.picked;
+    $('stats-title').textContent = (!picked.length ? 'All projects' : picked.length > 2 ? picked.length + ' projects' : picked.join(' + ')) + ' · ' + (state.range ? 'last ' + state.range + ' days' : 'all time');
+    kpis(); projectViews(); table(); heat();
   }
   function kpis() {
     var n = span(), all = scoped(), cur = all.filter(function (s) { return inRange(s, n, 0) });
@@ -845,51 +897,66 @@ th.r, td.r { text-align: right }
       card.appendChild(svg); box.appendChild(card);
     });
   }
-  function chart() {
-    var n = span(), k = state.metric, list = scoped().filter(function (s) { return inRange(s, n, 0) });
-    var ps = projects.filter(function (p) { return state.project === 'all' || p === state.project });
-    var layers = ps.map(function (p) { return { p: p, v: series(list.filter(function (s) { return s.project === p }), k, n) } });
-    var totals = []; for (var i = 0; i < n; i++) totals.push(layers.reduce(function (a, l) { return a + l.v[i] }, 0));
-    var max = Math.max.apply(null, totals.concat([k === 'cost' ? 1 : k === 'tok' ? 1000 : 10]));
-    var step = Math.pow(10, Math.floor(Math.log10(max / 4))), nice = [1, 2, 2.5, 5, 10].map(function (x) { return x * step }).find(function (x) { return max / x <= 4 }) || step * 10;
-    var top = Math.ceil(max / nice) * nice;
-    var box = $('chart'), CW = Math.max(560, box.clientWidth || 800), CH = 240, L = 56, R = 12, T = 12, B = 26;
-    var x = function (i) { return L + i / Math.max(1, n - 1) * (CW - L - R) }, y = function (v) { return T + (1 - v / top) * (CH - T - B) };
-    var svg = sv('svg', { width: CW, height: CH, viewBox: '0 0 ' + CW + ' ' + CH, role: 'img', 'aria-label': NAMES[k] + ' per day, by project' });
-    for (var g = 0; g <= top + 1e-9; g += nice) {
-      svg.appendChild(sv('line', { class: 'grid', x1: L, x2: CW - R, y1: y(g), y2: y(g) }));
-      var lab = sv('text', { class: 'axis', x: L - 8, y: y(g) + 4, 'text-anchor': 'end' }); lab.textContent = FMT[k](g); svg.appendChild(lab);
+  function projectViews() { view = model(); pills(view); ring(view); waves(view) }
+  // Each arc is as long as its share, with round ends: the gap is what the caps take back.
+  function ring(m) {
+    var box = $('ring'), C = 2 * Math.PI * 120, at = 0;
+    if (!box.firstChild) {
+      for (var i = 0; i < 6; i++) box.appendChild(sv('circle', { cx: 160, cy: 160, r: 120, transform: 'rotate(-90 160 160)' }));
+      box.appendChild(sv('text', { x: 160, y: 171, 'text-anchor': 'middle' }));
     }
-    var ticks = Math.min(6, n);
-    for (var t = 0; t < ticks; t++) {
-      var di = Math.round(t / Math.max(1, ticks - 1) * (n - 1));
-      var l2 = sv('text', { class: 'axis', x: x(di), y: CH - 6, 'text-anchor': t === 0 ? 'start' : t === ticks - 1 ? 'end' : 'middle' });
-      l2.textContent = fmtDay(new Date(TODAY - (n - 1 - di) * DAY)); svg.appendChild(l2);
+    box.querySelectorAll('circle').forEach(function (a, k) {
+      var l = m.layers[k], len = l && m.all ? l.t / m.all * C : 0, cap = Math.min(40, len * 0.8);
+      a.style.stroke = l ? 'var(' + l.c + ')' : 'none';
+      a.style.strokeDasharray = Math.max(0.01, len - cap) + ' ' + C;
+      a.style.strokeDashoffset = -(at + cap / 2);
+      a.style.opacity = len > 1 ? 1 : 0;
+      at += len;
+    });
+    box.querySelector('text').textContent = FMT[state.metric](m.all);
+    fill($('legend'), m.layers.map(function (l) {
+      return '<button type="button"' + (l.rest ? ' disabled' : ' data-p="' + esc(l.p) + '" aria-pressed="' + (state.picked.indexOf(l.p) >= 0) + '"') + '>' + dot(l.c) +
+        '<span class="n">' + esc(l.p) + '</span><b class="num">' + (m.all ? Math.round(l.t / m.all * 100) : 0) + '% · ' + FMT[state.metric](l.t) + '</b></button>';
+    }).join('') || '<span class="dim">No sessions in this period.</span>');
+    $('chart-title').textContent = NAMES[state.metric];
+  }
+  // The shapes stay and only their outline changes, so a filter reshapes the waves instead of redrawing them.
+  function waves(m) {
+    var box = $('waves'), n = m.n;
+    if (!box.firstChild) {
+      for (var j = 0; j < 6; j++) box.appendChild(sv('path', {}));
+      box.appendChild(sv('rect', { y: 0, width: 3, height: 260, rx: 1.5 }));
     }
-    var base = totals.map(function () { return 0 });
-    layers.forEach(function (l) {
-      var hi = base.map(function (b, i) { return b + l.v[i] });
-      var up = hi.map(function (v, i) { return [x(i), y(v)] }), dn = base.map(function (v, i) { return [x(i), y(v)] }).reverse();
-      var d = smooth(up) + 'L' + dn[0][0] + ',' + dn[0][1] + smooth(dn).slice(1).replace(/^[^C]*/, '') + 'Z';
-      var c = css(COLORS[projects.indexOf(l.p) % COLORS.length]);
-      svg.appendChild(sv('path', { d: d, fill: c, 'fill-opacity': 0.5, stroke: c, 'stroke-width': 1 }));
-      base = hi;
-    });
-    var cursor = sv('line', { x1: 0, x2: 0, y1: T, y2: CH - B, stroke: css('--muted'), 'stroke-dasharray': '3 3', visibility: 'hidden' });
-    svg.appendChild(cursor); box.innerHTML = ''; box.appendChild(svg);
-    var tip = el('div', { class: 'tip', hidden: '' }); box.appendChild(tip);
-    svg.addEventListener('mousemove', function (ev) {
-      var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * CW / r.width;
-      var i = Math.max(0, Math.min(n - 1, Math.round((px - L) / (CW - L - R) * (n - 1))));
-      cursor.setAttribute('x1', x(i)); cursor.setAttribute('x2', x(i)); cursor.setAttribute('visibility', 'visible');
-      tip.innerHTML = '<div class="eyebrow" style="margin-bottom:6px">' + new Date(TODAY - (n - 1 - i) * DAY).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + '</div>' +
-        layers.map(function (l) { return '<div class="r"><span class="sw" style="background:' + colorOf(l.p) + '"></span>' + esc(l.p) + '<b class="num">' + FMT[k](l.v[i]) + '</b></div>' }).join('');
-      tip.hidden = false; var left = x(i) + 14; if (left + 200 > CW) left = x(i) - 214; tip.style.left = left + 'px'; tip.style.top = '12px';
-    });
-    svg.addEventListener('mouseleave', function () { tip.hidden = true; cursor.setAttribute('visibility', 'hidden') });
-    $('chart-title').textContent = NAMES[k];
-    $('chart-sub').textContent = FMT[k](totals.reduce(function (a, b) { return a + b }, 0)) + (state.range ? ' in the last ' + n + ' days' : ' all time');
-    $('legend').innerHTML = layers.length ? layers.map(function (l) { return '<span><span class="sw" style="background:' + colorOf(l.p) + '"></span> ' + esc(l.p) + '</span>' }).join('') : '<span>No sessions in this period.</span>';
+    var max = Math.max.apply(null, m.totals.concat([state.metric === 'cost' ? 0.01 : 1]));
+    var x = function (i) { return i / Math.max(1, n - 1) * 1000 }, base = m.totals.map(function () { return 0 }), paths = box.querySelectorAll('path');
+    // The first project stays in front: the tallest sum is drawn first, at the back.
+    for (var k = 0; k < 6; k++) {
+      var l = m.layers[k];
+      if (l) base = base.map(function (b, i) { return b + l.v[i] });
+      var d = smooth(base.map(function (v, i) { return [x(i), 258 - v / max * 248] })) + 'L1000,260L0,260Z', p = paths[5 - k];
+      p.setAttribute('d', d); p.style.d = 'path("' + d + '")';
+      p.style.fill = l ? 'var(' + l.c + ')' : 'none';
+    }
+    if (state.day >= n) state.day = null;
+    $('from').textContent = fmtDay(new Date(TODAY - (n - 1) * DAY));
+    readout();
+  }
+  // What the day under the pointer holds, above the drawing and never on top of it.
+  function readout() {
+    var m = view, i = state.day, k = state.metric;
+    var items = m.on.map(function (r) { return { p: r.p, c: r.c, v: i == null ? r.t : r.v[i] } }).filter(function (x) { return FMT[k](x.v) !== FMT[k](0) }).sort(function (a, b) { return b.v - a.v });
+    var when = i == null ? NAMES[k] + (state.range ? ' in the last ' + m.n + ' days' : ', all time') : new Date(TODAY - (m.n - 1 - i) * DAY).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+    $('readout').innerHTML = '<div class="dim">' + when + '</div><div class="big num">' + FMT[k](i == null ? m.all : m.totals[i]) + '</div><div class="items">' +
+      items.slice(0, 6).map(function (x) { return '<span>' + dot(x.c) + ' ' + esc(x.p) + ' <b class="num">' + FMT[k](x.v) + '</b></span>' }).join('') +
+      (items.length > 6 ? '<span class="dim">+' + (items.length - 6) + ' more</span>' : '') + '</div>';
+    var glow = $('waves').querySelector('rect');
+    glow.style.opacity = i == null ? 0 : 0.35;
+    if (i != null) glow.setAttribute('x', Math.min(997, i / Math.max(1, m.n - 1) * 1000));
+  }
+  function pointDay(i) {
+    if (!view) return;
+    if (i != null) i = Math.max(0, Math.min(view.n - 1, i));
+    if (i !== state.day) { state.day = i; readout() }
   }
   function table() {
     var n = span(), q = state.q.toLowerCase();
@@ -914,8 +981,8 @@ th.r, td.r { text-align: right }
       var day = start + c * 7 + r; if (day > 0) continue;
       var v = per[day] || 0, lvl = v === 0 ? 0 : Math.min(4, 1 + Math.floor(v / max * 3.999));
       var cx = 34 + c * w + (r % 2 ? w / 2 : 0) + w / 2, cy = R + 2 + r * R * 1.5, pts = [];
-      for (var a = 0; a < 6; a++) { var ang = Math.PI / 180 * (60 * a - 30); pts.push((cx + (R - 1.2) * Math.cos(ang)).toFixed(1) + ',' + (cy + (R - 1.2) * Math.sin(ang)).toFixed(1)) }
-      var hex = sv('polygon', { points: pts.join(' '), fill: css('--heat-' + lvl) }), tt = sv('title');
+      for (var a = 0; a < 6; a++) { var ang = Math.PI / 180 * (60 * a - 30); pts.push((cx + (R - 2.4) * Math.cos(ang)).toFixed(1) + ',' + (cy + (R - 2.4) * Math.sin(ang)).toFixed(1)) }
+      var hex = sv('polygon', { points: pts.join(' '), fill: css('--heat-' + lvl), stroke: css('--heat-' + lvl), 'stroke-width': 3, 'stroke-linejoin': 'round' }), tt = sv('title');
       tt.textContent = fmtDay(new Date(TODAY + day * DAY)) + ': ' + (v ? fmtMin(v) : 'no activity'); hex.appendChild(tt); svg.appendChild(hex);
     }
     var box = $('heat'); box.innerHTML = ''; box.appendChild(svg);
@@ -952,14 +1019,21 @@ th.r, td.r { text-align: right }
   });
   pressed('#range button', function (x) { return +x.dataset.r === state.range });
   document.querySelectorAll('#range button').forEach(function (b) {
-    b.onclick = function () { state.range = +b.dataset.r; store.set('range', state.range); pressed('#range button', function (x) { return x === b }); renderStats() };
+    b.onclick = function () { state.range = +b.dataset.r; state.day = null; store.set('range', state.range); pressed('#range button', function (x) { return x === b }); renderStats() };
   });
   pressed('#metric button', function (x) { return x.dataset.m === state.metric });
   document.querySelectorAll('#metric button').forEach(function (b) {
-    b.onclick = function () { state.metric = b.dataset.m; store.set('metric', state.metric); pressed('#metric button', function (x) { return x === b }); chart() };
+    b.onclick = function () { state.metric = b.dataset.m; store.set('metric', state.metric); pressed('#metric button', function (x) { return x === b }); projectViews() };
+  });
+  $('pq').addEventListener('input', function (e) { state.pq = e.target.value; if (view) pills(view) });
+  $('waves').addEventListener('pointermove', function (e) { var r = this.getBoundingClientRect(); if (view) pointDay(Math.round((e.clientX - r.left) / r.width * (view.n - 1))) });
+  $('waves').addEventListener('pointerleave', function () { pointDay(null) });
+  $('waves').addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') return pointDay(null);
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault(); if (view) pointDay((state.day == null ? view.n : state.day) + (e.key === 'ArrowLeft' ? -1 : 1));
   });
   $('q').addEventListener('input', function (e) { state.q = e.target.value; table() });
-  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (state.view === 'stats') chart() }, 150) });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') fetchLive() });
   show(state.view);
 })();
